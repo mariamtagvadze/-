@@ -1,0 +1,313 @@
+<!DOCTYPE html>
+<html lang="ka">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ცეცხლოვანი სარტყელი — ვულკანების ქრონიკა</title>
+
+  <!-- Google Fonts: Georgian Typography & Telemetry Font -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600;700&family=Noto+Sans+Georgian:wght@300;400;600;700&family=Noto+Serif+Georgian:wght@600;700;900&display=swap" rel="stylesheet" />
+
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <!-- ზედა პროგრესის ზოლი -->
+  <div class="scroll-progress" aria-hidden="true"></div>
+
+  <!-- ნავიგაცია და მაგმის ტემპერატურის ინდიკატორი -->
+  <header class="site-header">
+    <a href="#hero" class="brand">
+      <span class="lava-dot"></span>
+      <span>RING OF FIRE</span>
+    </a>
+
+    <nav class="site-nav" aria-label="სექციების ნავიგაცია">
+      <a href="#slideshow">სტიქიის ფაზები</a>
+      <a href="#timeline">ამოფრქვევები</a>
+      <a href="#map-section">ვულკანების რუკა</a>
+    </nav>
+
+    <div class="temp-hud" aria-live="polite" title="მაგმის ტემპერატურა სქროლზე">
+      <span class="temp-label">მაგმა:</span>
+      <span id="temp-value" class="temp-value">20°C</span>
+    </div>
+  </header>
+
+  <main>
+    <!-- სექცია 1: HERO (100vh) -->
+    <section id="hero" class="panel hero-section">
+      <div class="magma-glow" aria-hidden="true"></div>
+      <div class="ash-grid" aria-hidden="true"></div>
+
+      <div class="hero-content">
+        <p class="hero-eyebrow">გეოლოგიური ქრონიკა • GSAP SCROLLTELLING</p>
+        <h1 class="hero-title">ცეცხლოვანი სარტყელი:<br /><span>დედამიწის ცოცხალი ენერგია</span></h1>
+        <p class="hero-subtitle">
+          ტექტონიკური ფილების შეჯახებიდან გავარვარებული ლავის ოკეანეებამდე — აღმოაჩინე პლანეტის ყველაზე მძლავრი ვულკანები, რომლებმაც შეცვალეს კლიმატი, კონტინენტები და კაცობრიობის ისტორია.
+        </p>
+        <a href="#slideshow" class="hero-scroll-cue">
+          <span>ჩაეშვი კრატერში</span>
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M12 5v14M19 12l-7 7-7-7" />
+          </svg>
+        </a>
+      </div>
+    </section>
+
+    <!-- სექცია 2: სრულეკრანიანი სლაიდშოუ (100vh Pinned) -->
+    <section id="slideshow" class="panel slideshow-section" aria-label="ვულკანური სტიქიის ფაზები">
+      <div class="slides-wrapper">
+        <!-- სლაიდი 1 -->
+        <article class="slide is-active" data-index="0">
+          <img
+            class="slide-bg"
+            src="https://upload.wikimedia.org/wikipedia/commons/8/82/Pahoehoe_toe.jpg"
+            alt="გავარვარებული ლავის ნაკადი"
+            data-fallback-title="ლავის მდინარეები • 1,150°C"
+          />
+          <div class="slide-vignette"></div>
+          <div class="slide-content">
+            <span class="slide-kicker">ფაზა I • დედამიწის სიღრმე</span>
+            <h2 class="slide-title">მაგმის კამერა და ლავის ნაკადი</h2>
+            <p class="slide-desc">
+              დედამიწის ქერქის ქვეშ, 100 კილომეტრის სიღრმეზე, ქანები დნება და 1,200°C ტემპერატურის მაგმად იქცევა. მაღალი წნევა მას ზედაპირისკენ უბიძგებს და ცეცხლოვან მდინარეებს ქმნის.
+            </p>
+          </div>
+        </article>
+
+        <!-- სლაიდი 2 -->
+        <article class="slide" data-index="1">
+          <img
+            class="slide-bg"
+            src="https://upload.wikimedia.org/wikipedia/commons/1/1b/080103_hakkai_fuji.jpg"
+            alt="ფუძიამას სტრატოვულკანი იაპონიაში"
+            data-fallback-title="სტრატოვულკანები • ფუძიამა"
+          />
+          <div class="slide-vignette"></div>
+          <div class="slide-content">
+            <span class="slide-kicker">ფაზა II • ცეცხლის მწვერვალები</span>
+            <h2 class="slide-title">სტრატოვულკანების არქიტექტურა</h2>
+            <p class="slide-desc">
+              ფერფლისა და გამყარებული ლავის ფენებისგან საუკუნეების მანძილზე იგება სიმეტრიული გიგანტები, როგორიცაა იაპონიის წმინდა მთა ფუძიამა (3,776 მ) და სიცილიის ეტნა.
+            </p>
+          </div>
+        </article>
+
+        <!-- სლაიდი 3 -->
+        <article class="slide" data-index="2">
+          <img
+            class="slide-bg"
+            src="https://upload.wikimedia.org/wikipedia/commons/1/10/Vesuvius_from_plane.jpg"
+            alt="ვეზუვის კრატერი ზემოდან"
+            data-fallback-title="კალდერა და კრატერები • ვეზუვი"
+          />
+          <div class="slide-vignette"></div>
+          <div class="slide-content">
+            <span class="slide-kicker">ფაზა III • ფერფლის სვეტები</span>
+            <h2 class="slide-title">პლინიუსის ტიპის ამოფრქვევები</h2>
+            <p class="slide-desc">
+              როდესაც ბლანტი მაგმა აირებს აკავებს, ამოფრქვევა კოლოსალური აფეთქებით ხდება — ვულკანური ფერფლი 30 კილომეტრის სიმაღლეზე, სტრატოსფეროში იტყორცნება.
+            </p>
+          </div>
+        </article>
+
+        <!-- სლაიდი 4 -->
+        <article class="slide" data-index="3">
+          <img
+            class="slide-bg"
+            src="https://upload.wikimedia.org/wikipedia/commons/a/a9/Etna_eruption_seen_from_the_International_Space_Station.jpg"
+            alt="ვულკანის ამოფრქვევა კოსმოსიდან"
+            data-fallback-title="ახალი კუნძულების დაბადება"
+          />
+          <div class="slide-vignette"></div>
+          <div class="slide-content">
+            <span class="slide-kicker">ფაზა IV • პლანეტის განახლება</span>
+            <h2 class="slide-title">ახალი მიწის დაბადება ოკეანეში</h2>
+            <p class="slide-desc">
+              ვულკანები არა მხოლოდ ანგრევენ, არამედ ქმნიან კიდეც: ჰავაის არქიპელაგი, ისლანდია და მსოფლიოს ყველაზე ნაყოფიერი ნიადაგები სწორედ ვულკანური აქტივობის შედეგია.
+            </p>
+          </div>
+        </article>
+      </div>
+
+      <!-- სლაიდშოუს მართვის პანელი -->
+      <div class="slideshow-hud">
+        <div class="slide-counter">
+          <span id="current-slide-num">01</span>
+          <span class="counter-sep">/</span>
+          <span>04</span>
+        </div>
+
+        <div class="slide-dots" role="tablist" aria-label="სლაიდების გადართვა">
+          <button class="slide-dot is-active" data-target="0" aria-label="სლაიდი 1"></button>
+          <button class="slide-dot" data-target="1" aria-label="სლაიდი 2"></button>
+          <button class="slide-dot" data-target="2" aria-label="სლაიდი 3"></button>
+          <button class="slide-dot" data-target="3" aria-label="სლაიდი 4"></button>
+        </div>
+
+        <div class="slideshow-bar">
+          <div class="slideshow-bar-fill" id="slideshow-bar-fill"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- სექცია 3: თაიმლაინი (Full-Screen Min-Height + Scroll Scrubbed SVG) -->
+    <section id="timeline" class="panel timeline-section">
+      <div class="section-header">
+        <span class="section-tag">ისტორიული ქრონოლოგია</span>
+        <h2>ამოფრქვევები, რომლებმაც შეცვალეს მსოფლიო</h2>
+        <p>ანტიკური პომპეიდან თანამედროვე გლობალურ კლიმატურ მოვლენებამდე</p>
+      </div>
+
+      <div class="timeline-container">
+        <svg class="timeline-svg" viewBox="0 0 4 1000" preserveAspectRatio="none" aria-hidden="true">
+          <line x1="2" y1="0" x2="2" y2="1000" class="timeline-track-bg" />
+          <line id="timeline-progress-line" x1="2" y1="0" x2="2" y2="1000" class="timeline-track-fill" />
+        </svg>
+
+        <article class="timeline-item left">
+          <div class="timeline-node"></div>
+          <div class="timeline-card">
+            <span class="timeline-year">ახ.წ. 79 • ვეზუვი, იტალია</span>
+            <h3>პომპეისა და ჰერკულანუმის ტრაგედია</h3>
+            <p>ვეზუვის მოულოდნელმა ამოფრქვევამ რომაული ქალაქები ფერფლის 6-მეტრიანი ფენით დაფარა და ანტიკური ყოფა საუკუნეების მანძილზე უცვლელად შემოინახა.</p>
+          </div>
+        </article>
+
+        <article class="timeline-item right">
+          <div class="timeline-node"></div>
+          <div class="timeline-card">
+            <span class="timeline-year">1815 • ტამბორა, ინდონეზია</span>
+            <h3>„წელიწადი ზაფხულის გარეშე“</h3>
+            <p>კაცობრიობის ისტორიაში უძლიერესმა დაფიქსირებულმა ამოფრქვევამ ატმოსფეროში იმდენი გოგირდი გააფრქვია, რომ 1816 წელს ევროპასა და ამერიკაში ზაფხულში თოვდა.</p>
+          </div>
+        </article>
+
+        <article class="timeline-item left">
+          <div class="timeline-node"></div>
+          <div class="timeline-card">
+            <span class="timeline-year">1883 • კრაკატაუ, ზონდის სრუტე</span>
+            <h3>ხმა, რომელმაც დედამიწას შემოუარა</h3>
+            <p>კრაკატაუს აფეთქების ხმა 4,800 კილომეტრის მოშორებით გაიგონეს, ხოლო აკუსტიკურმა ტალღამ პლანეტას შვიდჯერ შემოუარა.</p>
+          </div>
+        </article>
+
+        <article class="timeline-item right">
+          <div class="timeline-node"></div>
+          <div class="timeline-card">
+            <span class="timeline-year">1980 • წმინდა ელენეს მთა, აშშ</span>
+            <h3>მთის მწვერვალის ჩამოშლა</h3>
+            <p>გვერდითმა აფეთქებამ მთის სიმაღლე წამებში 400 მეტრით შეამცირა და თანამედროვე ვულკანოლოგიაში კრიტიკული გარდატეხა მოახდინა.</p>
+          </div>
+        </article>
+
+        <article class="timeline-item left">
+          <div class="timeline-node"></div>
+          <div class="timeline-card">
+            <span class="timeline-year">2010 • ეიაფიადლაიეკუდლი, ისლანდია</span>
+            <h3>ევროპის ცის პარალიზება</h3>
+            <p>მყინვარის ქვეშ მდებარე ვულკანის ფერფლის ღრუბელმა ერთი კვირით შეაჩერა 100,000-ზე მეტი ავიარეისი მთელ ევროპაში.</p>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- სექცია 4: სრულეკრანიანი ინტერაქტიული რუკა მარკერებით (100vh) -->
+    <section id="map-section" class="panel map-section" aria-label="ვულკანების ინტერაქტიული რუკა">
+      <div class="map-topbar">
+        <div>
+          <span class="section-tag">ინტერაქტიული სეისმოგრაფი</span>
+          <h2>მსოფლიოს ლეგენდარული ვულკანები</h2>
+        </div>
+        <button id="reset-map-btn" class="btn-ghost" type="button">მთლიანი რუკა</button>
+      </div>
+
+      <div class="map-stage">
+        <svg id="volcano-map" viewBox="0 0 1200 600" preserveAspectRatio="xMidYMid slice" role="img" aria-label="მსოფლიო ვულკანების რუკა მარკერებით">
+          <defs>
+            <radialGradient id="basaltMapBg" cx="50%" cy="50%" r="70%">
+              <stop offset="0%" stop-color="#1D120D" />
+              <stop offset="100%" stop-color="#080706" />
+            </radialGradient>
+            <filter id="lavaGlow" x="-40%" y="-40%" width="180%" height="180%">
+              <feGaussianBlur stdDeviation="4" result="blur" />
+              <feMerge>
+                <feMergeNode in="blur" />
+                <feMergeNode in="SourceGraphic" />
+              </feMerge>
+            </filter>
+          </defs>
+
+          <rect width="1200" height="600" fill="url(#basaltMapBg)" />
+
+          <!-- კოორდინატთა ბადე -->
+          <g stroke="rgba(255, 77, 0, 0.09)" stroke-width="1">
+            <line x1="0" y1="150" x2="1200" y2="150" />
+            <line x1="0" y1="300" x2="1200" y2="300" />
+            <line x1="0" y1="450" x2="1200" y2="450" />
+            <line x1="300" y1="0" x2="300" y2="600" />
+            <line x1="600" y1="0" x2="600" y2="600" />
+            <line x1="900" y1="0" x2="900" y2="600" />
+          </g>
+
+          <g id="map-viewport">
+            <!-- კონტინენტების სილუეტები -->
+            <path class="continent" d="M110,115 L255,105 L315,175 L265,260 L235,295 L180,255 L130,180 Z" />
+            <path class="continent" d="M275,325 L355,355 L375,445 L320,535 L285,495 L265,390 Z" />
+            <path class="continent" d="M510,120 L635,105 L865,115 L1035,155 L1015,255 L920,315 L790,275 L695,295 L615,245 L535,235 L495,180 Z" />
+            <path class="continent" d="M515,265 L615,275 L655,375 L595,485 L540,465 L505,345 Z" />
+            <path class="continent" d="M915,385 L1025,380 L1045,455 L955,475 L905,435 Z" />
+
+            <!-- ვულკანური სარტყლის ხაზი -->
+            <path
+              id="volcano-route-bg"
+              d="M534,205 L542,224 C660,265 785,315 892,348 C955,310 1005,260 1038,215 C1075,235 1105,260 1135,280"
+              fill="none"
+              stroke="rgba(255, 77, 0, 0.25)"
+              stroke-width="2.5"
+              stroke-dasharray="5 6"
+            />
+            <path
+              id="volcano-route"
+              d="M534,205 L542,224 C660,265 785,315 892,348 C955,310 1005,260 1038,215 C1075,235 1105,260 1135,280"
+              fill="none"
+              stroke="#FF4D00"
+              stroke-width="3"
+              filter="url(#lavaGlow)"
+            />
+
+            <!-- მარკერები -->
+            <g id="markers-layer"></g>
+          </g>
+        </svg>
+
+        <!-- არჩეული ვულკანის Glassmorphism ბარათი ფოტოთი -->
+        <aside class="map-card" id="map-card" aria-live="polite">
+          <div class="map-card-media">
+            <img id="place-photo" src="" alt="" />
+            <span class="place-height" id="place-height"></span>
+          </div>
+          <div class="map-card-body">
+            <div class="place-coords" id="place-coords"></div>
+            <h3 class="place-title" id="place-title"></h3>
+            <p class="place-desc" id="place-desc"></p>
+
+            <div class="map-card-controls">
+              <button type="button" id="prev-place-btn" class="btn-nav">← წინა</button>
+              <span class="place-step" id="place-step">1 / 5</span>
+              <button type="button" id="next-place-btn" class="btn-nav">შემდეგი →</button>
+            </div>
+          </div>
+        </aside>
+      </div>
+    </section>
+  </main>
+
+  <!-- GSAP & ScrollTrigger CDN -->
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/ScrollTrigger.min.js"></script>
+  <script src="script.js"></script>
+</body>
+</html>

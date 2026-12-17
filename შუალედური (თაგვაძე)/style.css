@@ -1,0 +1,687 @@
+:root {
+  --bg-basalt: #0a0908;
+  --bg-surface: rgba(24, 16, 13, 0.88);
+  --lava: #ff4d00;
+  --amber: #ffb703;
+  --ash-light: #f5efe6;
+  --ash-muted: #a89f99;
+  --border-lava: rgba(255, 77, 0, 0.3);
+  --font-serif: "Noto Serif Georgian", Georgia, serif;
+  --font-sans: "Noto Sans Georgian", system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", monospace;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  scroll-behavior: smooth;
+  background-color: var(--bg-basalt);
+  color: var(--ash-light);
+  font-family: var(--font-sans);
+}
+
+body {
+  overflow-x: hidden;
+  line-height: 1.65;
+}
+
+/* ზედა სქროლ-პროგრესი */
+.scroll-progress {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 3px;
+  background: linear-gradient(90deg, #9b2226, var(--lava), var(--amber));
+  transform: scaleX(0);
+  transform-origin: left center;
+  z-index: 1000;
+}
+
+/* ნავიგაცია და ტემპერატურის ინდიკატორი */
+.site-header {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  padding: 1.05rem 4vw;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  z-index: 900;
+  background: linear-gradient(180deg, rgba(10, 9, 8, 0.92) 0%, rgba(10, 9, 8, 0) 100%);
+  backdrop-filter: blur(8px);
+}
+
+.brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.6rem;
+  color: var(--ash-light);
+  text-decoration: none;
+  font-family: var(--font-mono);
+  font-size: 0.82rem;
+  letter-spacing: 0.14em;
+}
+
+.lava-dot {
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  background: var(--lava);
+  box-shadow: 0 0 12px var(--lava);
+}
+
+.site-nav {
+  display: flex;
+  gap: 1.75rem;
+}
+
+.site-nav a {
+  color: var(--ash-muted);
+  text-decoration: none;
+  font-size: 0.9rem;
+  transition: color 0.25s ease;
+}
+
+.site-nav a:hover {
+  color: var(--amber);
+}
+
+.temp-hud {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  padding: 0.34rem 0.85rem;
+  border-radius: 999px;
+  background: rgba(255, 77, 0, 0.1);
+  border: 1px solid var(--border-lava);
+  font-family: var(--font-mono);
+  font-size: 0.8rem;
+}
+
+.temp-label {
+  color: var(--ash-muted);
+}
+
+.temp-value {
+  color: var(--amber);
+  font-weight: 700;
+}
+
+.panel {
+  position: relative;
+  width: 100%;
+  min-height: 100vh;
+}
+
+/* 1. HERO სექცია */
+.hero-section {
+  height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0 6vw;
+  overflow: hidden;
+  background: radial-gradient(circle at 50% 85%, #2b1108 0%, #140c09 50%, #0a0908 100%);
+}
+
+.magma-glow {
+  position: absolute;
+  inset: 0;
+  background:
+    radial-gradient(circle at 72% 30%, rgba(255, 77, 0, 0.18), transparent 45%),
+    radial-gradient(circle at 25% 75%, rgba(255, 183, 3, 0.14), transparent 50%);
+  pointer-events: none;
+}
+
+.ash-grid {
+  position: absolute;
+  inset: 0;
+  background-image: radial-gradient(rgba(255, 183, 3, 0.16) 1px, transparent 1px);
+  background-size: 38px 38px;
+  opacity: 0.35;
+}
+
+.hero-content {
+  position: relative;
+  max-width: 860px;
+  text-align: center;
+  z-index: 2;
+}
+
+.hero-eyebrow {
+  font-family: var(--font-mono);
+  font-size: 0.8rem;
+  letter-spacing: 0.18em;
+  color: var(--lava);
+  margin-bottom: 1.2rem;
+}
+
+.hero-title {
+  font-family: var(--font-serif);
+  font-size: clamp(2.1rem, 4.8vw, 4.1rem);
+  font-weight: 900;
+  line-height: 1.18;
+  margin-bottom: 1.5rem;
+}
+
+.hero-title span {
+  background: linear-gradient(90deg, var(--lava), var(--amber));
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+.hero-subtitle {
+  max-width: 680px;
+  margin: 0 auto 2.4rem;
+  color: var(--ash-muted);
+  font-size: clamp(1rem, 1.35vw, 1.15rem);
+}
+
+.hero-scroll-cue {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.6rem;
+  padding: 0.85rem 1.65rem;
+  border: 1px solid var(--border-lava);
+  border-radius: 999px;
+  color: var(--ash-light);
+  text-decoration: none;
+  font-size: 0.92rem;
+  background: rgba(255, 77, 0, 0.12);
+  transition: transform 0.3s ease, background 0.3s ease;
+}
+
+.hero-scroll-cue:hover {
+  transform: translateY(-2px);
+  background: rgba(255, 77, 0, 0.24);
+}
+
+/* 2. სრულეკრანიანი სლაიდშოუ */
+.slideshow-section {
+  height: 100vh;
+  overflow: hidden;
+  background: #070605;
+}
+
+.slides-wrapper {
+  position: relative;
+  width: 100%;
+  height: 100%;
+}
+
+.slide {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  visibility: hidden;
+  display: flex;
+  align-items: flex-end;
+  padding: 0 7vw 11vh;
+}
+
+.slide.is-active {
+  opacity: 1;
+  visibility: visible;
+}
+
+.slide-bg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transform: scale(1.1);
+  filter: brightness(0.55) contrast(1.08);
+}
+
+.slide-vignette {
+  position: absolute;
+  inset: 0;
+  background:
+    linear-gradient(0deg, rgba(10, 9, 8, 0.96) 8%, rgba(10, 9, 8, 0.3) 55%, rgba(10, 9, 8, 0.68) 100%),
+    linear-gradient(90deg, rgba(10, 9, 8, 0.88) 0%, transparent 65%);
+}
+
+.slide-content {
+  position: relative;
+  max-width: 660px;
+  z-index: 2;
+}
+
+.slide-kicker {
+  display: inline-block;
+  font-family: var(--font-mono);
+  font-size: 0.8rem;
+  letter-spacing: 0.14em;
+  color: var(--amber);
+  margin-bottom: 0.75rem;
+}
+
+.slide-title {
+  font-family: var(--font-serif);
+  font-size: clamp(2rem, 4vw, 3.3rem);
+  line-height: 1.2;
+  margin-bottom: 1rem;
+}
+
+.slide-desc {
+  color: #e2dad2;
+  font-size: 1.05rem;
+}
+
+.slideshow-hud {
+  position: absolute;
+  right: 6vw;
+  bottom: 11vh;
+  z-index: 5;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 1.1rem;
+}
+
+.slide-counter {
+  font-family: var(--font-mono);
+  font-size: 1.1rem;
+}
+
+.counter-sep {
+  color: var(--lava);
+  margin: 0 0.25rem;
+}
+
+.slide-dots {
+  display: flex;
+  gap: 0.65rem;
+}
+
+.slide-dot {
+  width: 11px;
+  height: 11px;
+  border-radius: 50%;
+  border: 1px solid var(--lava);
+  background: transparent;
+  cursor: pointer;
+  transition: transform 0.25s ease, background 0.25s ease;
+}
+
+.slide-dot.is-active {
+  background: var(--lava);
+  transform: scale(1.25);
+}
+
+.slideshow-bar {
+  width: 160px;
+  height: 3px;
+  background: rgba(255, 255, 255, 0.15);
+  border-radius: 999px;
+  overflow: hidden;
+}
+
+.slideshow-bar-fill {
+  width: 0%;
+  height: 100%;
+  background: var(--lava);
+}
+
+/* 3. თაიმლაინი */
+.timeline-section {
+  padding: 7rem 6vw 8rem;
+  background: radial-gradient(circle at 50% 15%, rgba(255, 77, 0, 0.08), transparent 55%), var(--bg-basalt);
+}
+
+.section-header {
+  text-align: center;
+  max-width: 680px;
+  margin: 0 auto 4.5rem;
+}
+
+.section-tag {
+  display: inline-block;
+  font-family: var(--font-mono);
+  font-size: 0.78rem;
+  letter-spacing: 0.16em;
+  color: var(--lava);
+  margin-bottom: 0.6rem;
+}
+
+.section-header h2 {
+  font-family: var(--font-serif);
+  font-size: clamp(1.9rem, 3.6vw, 2.9rem);
+  margin-bottom: 0.75rem;
+}
+
+.section-header p {
+  color: var(--ash-muted);
+}
+
+.timeline-container {
+  position: relative;
+  max-width: 980px;
+  margin: 0 auto;
+  display: flex;
+  flex-direction: column;
+  gap: 3.2rem;
+}
+
+.timeline-svg {
+  position: absolute;
+  left: 50%;
+  top: 0;
+  transform: translateX(-50%);
+  width: 4px;
+  height: 100%;
+}
+
+.timeline-track-bg {
+  stroke: rgba(255, 77, 0, 0.18);
+  stroke-width: 4;
+}
+
+.timeline-track-fill {
+  stroke: var(--lava);
+  stroke-width: 4;
+}
+
+.timeline-item {
+  position: relative;
+  width: 46%;
+}
+
+.timeline-item.left {
+  align-self: flex-start;
+  text-align: right;
+}
+
+.timeline-item.right {
+  align-self: flex-end;
+  text-align: left;
+}
+
+.timeline-node {
+  position: absolute;
+  top: 1.4rem;
+  width: 16px;
+  height: 16px;
+  border-radius: 50%;
+  background: var(--bg-basalt);
+  border: 3px solid var(--amber);
+  box-shadow: 0 0 14px rgba(255, 183, 3, 0.75);
+}
+
+.timeline-item.left .timeline-node {
+  right: calc(-8.7% - 8px);
+}
+
+.timeline-item.right .timeline-node {
+  left: calc(-8.7% - 8px);
+}
+
+.timeline-card {
+  background: var(--bg-surface);
+  border: 1px solid var(--border-lava);
+  border-radius: 16px;
+  padding: 1.6rem 1.8rem;
+  backdrop-filter: blur(12px);
+}
+
+.timeline-year {
+  font-family: var(--font-mono);
+  font-size: 0.85rem;
+  color: var(--amber);
+}
+
+.timeline-card h3 {
+  font-family: var(--font-serif);
+  font-size: 1.35rem;
+  margin: 0.4rem 0 0.65rem;
+}
+
+.timeline-card p {
+  color: var(--ash-muted);
+  font-size: 0.96rem;
+}
+
+/* 4. ინტერაქტიული რუკა (100vh) */
+.map-section {
+  height: 100vh;
+  display: flex;
+  flex-direction: column;
+  padding: 5.2rem 4vw 2.2rem;
+  background: #080706;
+  overflow: hidden;
+}
+
+.map-topbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  margin-bottom: 1.2rem;
+  z-index: 5;
+}
+
+.map-topbar h2 {
+  font-family: var(--font-serif);
+  font-size: clamp(1.5rem, 2.8vw, 2.3rem);
+}
+
+.btn-ghost {
+  background: rgba(255, 77, 0, 0.12);
+  border: 1px solid var(--border-lava);
+  color: var(--amber);
+  padding: 0.55rem 1.1rem;
+  border-radius: 10px;
+  font-family: var(--font-sans);
+  cursor: pointer;
+  transition: background 0.25s ease;
+}
+
+.btn-ghost:hover {
+  background: rgba(255, 77, 0, 0.25);
+}
+
+.map-stage {
+  position: relative;
+  flex: 1;
+  border-radius: 20px;
+  border: 1px solid var(--border-lava);
+  overflow: hidden;
+  background: #080706;
+}
+
+#volcano-map {
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+
+.continent {
+  fill: #1b1512;
+  stroke: rgba(255, 77, 0, 0.24);
+  stroke-width: 1.5;
+}
+
+.map-marker {
+  cursor: pointer;
+}
+
+.marker-pulse {
+  fill: rgba(255, 77, 0, 0.34);
+  transform-box: fill-box;
+  transform-origin: center;
+}
+
+.marker-core {
+  fill: var(--lava);
+  stroke: #0a0908;
+  stroke-width: 2.5;
+  transition: fill 0.25s ease;
+}
+
+.map-marker.is-selected .marker-core {
+  fill: var(--amber);
+}
+
+.marker-label {
+  fill: var(--ash-light);
+  font-family: var(--font-sans);
+  font-size: 13px;
+  font-weight: 600;
+  pointer-events: none;
+  text-shadow: 0 2px 6px rgba(0, 0, 0, 0.95);
+}
+
+/* არჩეული ვულკანის Glassmorphism ბარათი ფოტოთი */
+.map-card {
+  position: absolute;
+  right: 1.5rem;
+  bottom: 1.5rem;
+  width: min(375px, calc(100% - 3rem));
+  background: var(--bg-surface);
+  border: 1px solid var(--border-lava);
+  border-radius: 18px;
+  overflow: hidden;
+  backdrop-filter: blur(16px);
+  box-shadow: 0 24px 50px rgba(0, 0, 0, 0.72);
+  z-index: 6;
+}
+
+.map-card-media {
+  position: relative;
+  height: 175px;
+  overflow: hidden;
+}
+
+.map-card-media img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.place-height {
+  position: absolute;
+  top: 0.75rem;
+  left: 0.75rem;
+  background: rgba(10, 9, 8, 0.88);
+  border: 1px solid var(--border-lava);
+  color: var(--amber);
+  font-family: var(--font-mono);
+  font-size: 0.74rem;
+  padding: 0.25rem 0.65rem;
+  border-radius: 999px;
+}
+
+.map-card-body {
+  padding: 1.2rem 1.35rem 1.35rem;
+}
+
+.place-coords {
+  font-family: var(--font-mono);
+  font-size: 0.74rem;
+  color: var(--lava);
+  margin-bottom: 0.3rem;
+}
+
+.place-title {
+  font-family: var(--font-serif);
+  font-size: 1.28rem;
+  margin-bottom: 0.5rem;
+}
+
+.place-desc {
+  color: #e2dad2;
+  font-size: 0.9rem;
+  line-height: 1.55;
+  margin-bottom: 1rem;
+}
+
+.map-card-controls {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  border-top: 1px solid rgba(255, 255, 255, 0.08);
+  padding-top: 0.85rem;
+}
+
+.btn-nav {
+  background: transparent;
+  border: 1px solid var(--border-lava);
+  color: var(--ash-light);
+  padding: 0.38rem 0.8rem;
+  border-radius: 8px;
+  font-family: var(--font-sans);
+  font-size: 0.82rem;
+  cursor: pointer;
+  transition: background 0.2s ease;
+}
+
+.btn-nav:hover {
+  background: rgba(255, 77, 0, 0.18);
+}
+
+.place-step {
+  font-family: var(--font-mono);
+  font-size: 0.8rem;
+  color: var(--ash-muted);
+}
+
+/* რესპონსიული ადაპტაცია */
+@media (max-width: 820px) {
+  .site-nav {
+    display: none;
+  }
+
+  .timeline-svg {
+    left: 18px;
+    transform: none;
+  }
+
+  .timeline-item,
+  .timeline-item.left,
+  .timeline-item.right {
+    width: calc(100% - 44px);
+    align-self: flex-end;
+    text-align: left;
+  }
+
+  .timeline-item.left .timeline-node,
+  .timeline-item.right .timeline-node {
+    left: -34px;
+    right: auto;
+  }
+
+  .map-section {
+    height: auto;
+    min-height: 100vh;
+  }
+
+  .map-stage {
+    min-height: 620px;
+    display: flex;
+    flex-direction: column;
+  }
+
+  #volcano-map {
+    height: 320px;
+  }
+
+  .map-card {
+    position: relative;
+    right: auto;
+    bottom: auto;
+    width: 100%;
+    border-radius: 0;
+    border-left: none;
+    border-right: none;
+    border-bottom: none;
+  }
+}
